@@ -32,6 +32,12 @@ def route_safety(route_id: int):
     return pipeline.route_safety_status(route_id)
 
 
+@router.get("/vessel/{vessel_id}/release-slips")
+def vessel_release_slips(vessel_id: int):
+    """船舶登记关联分舱放行签条：该船所有配载计划发出的分舱/整船签条。"""
+    return pipeline.vessel_release_slips(vessel_id)
+
+
 @router.get("/manifest/{manifest_id}/delivery-check")
 def manifest_delivery_check(manifest_id: int):
     """运单装卸核验：运单→航次→卸货交接。"""

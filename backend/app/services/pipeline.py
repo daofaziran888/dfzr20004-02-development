@@ -203,6 +203,26 @@ def route_safety_status(route_id: int) -> dict[str, Any]:
     }
 
 
+# ── 船舶登记关联分舱放行签条 ─────────────────────────────────────────
+
+def vessel_release_slips(vessel_id: int) -> dict[str, Any]:
+    """船舶登记关联分舱放行签条：该船所有配载计划发出的分舱/整船签条。"""
+    vessel = _find_one("vessel", vessel_id)
+    if not vessel:
+        return {"found": False, "vessel_id": vessel_id}
+
+    from app.services import service_for
+    service = service_for("load_plan")
+    slips = service.release_slips_for_vessel(vessel_id) if service else []
+
+    return {
+        "found": True,
+        "vessel_id": vessel_id,
+        "vessel_name": vessel.get("船名", "—"),
+        "release_slips": slips,
+    }
+
+
 # ── 运单卸货交接核验 ─────────────────────────────────────────────────
 
 def manifest_delivery_check(manifest_id: int) -> dict[str, Any]:
